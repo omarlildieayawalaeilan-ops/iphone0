@@ -29,54 +29,65 @@
             background-color: var(--primary-bg);
             color: var(--text-color);
             line-height: 1.6;
+            overflow-x: hidden;
         }
         
         .container {
-            width: 90%;
+            width: 95%;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 15px;
         }
         
         /* تصميم الهيدر */
         header {
             background-color: var(--secondary-bg);
-            padding: 20px 0;
+            padding: 15px 0;
             border-bottom: 2px solid var(--accent-color);
             box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
         
         .logo {
             display: flex;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
+            gap: 12px;
+            margin-bottom: 15px;
+            justify-content: center;
         }
         
         .logo h1 {
             color: var(--accent-color);
-            font-size: 2.2rem;
+            font-size: 1.8rem;
             text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            text-align: center;
         }
         
         .logo i {
-            font-size: 2rem;
+            font-size: 1.8rem;
             color: var(--accent-color);
         }
         
         nav ul {
             display: flex;
             list-style: none;
-            gap: 20px;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
         }
         
         nav a {
             color: var(--text-color);
             text-decoration: none;
-            padding: 10px 15px;
+            padding: 8px 12px;
             border-radius: 5px;
             transition: all 0.3s ease;
             font-weight: 500;
+            font-size: 0.9rem;
+            display: block;
+            text-align: center;
         }
         
         nav a:hover, nav a.active {
@@ -87,8 +98,8 @@
         /* تصميم الأقسام */
         .section {
             display: none;
-            padding: 40px 0;
-            min-height: 70vh;
+            padding: 25px 0;
+            min-height: calc(100vh - 200px);
         }
         
         .section.active {
@@ -103,11 +114,11 @@
         
         .section-title {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             color: var(--accent-color);
-            font-size: 2rem;
+            font-size: 1.6rem;
             position: relative;
-            padding-bottom: 15px;
+            padding-bottom: 12px;
         }
         
         .section-title:after {
@@ -116,35 +127,36 @@
             bottom: 0;
             left: 50%;
             transform: translateX(-50%);
-            width: 100px;
+            width: 80px;
             height: 3px;
             background-color: var(--accent-color);
         }
         
         /* تصميم النماذج */
         .form-container {
-            max-width: 600px;
+            max-width: 100%;
             margin: 0 auto;
             background-color: var(--secondary-bg);
-            padding: 30px;
+            padding: 20px;
             border-radius: 10px;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
             border: 1px solid rgba(212, 175, 55, 0.3);
         }
         
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
         
         .form-group label {
             display: block;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             color: var(--text-secondary);
+            font-size: 0.9rem;
         }
         
         .form-control {
             width: 100%;
-            padding: 12px 15px;
+            padding: 10px 12px;
             background-color: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 5px;
@@ -161,16 +173,17 @@
         
         .btn {
             display: inline-block;
-            padding: 12px 25px;
+            padding: 10px 18px;
             background-color: var(--accent-color);
             color: var(--primary-bg);
             border: none;
             border-radius: 5px;
             cursor: pointer;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 600;
             transition: all 0.3s ease;
             text-align: center;
+            min-height: 44px;
         }
         
         .btn:hover {
@@ -207,7 +220,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
         }
         
         .btn-pdf:hover {
@@ -219,7 +232,8 @@
         /* تصميم الجداول */
         .table-container {
             overflow-x: auto;
-            margin-top: 20px;
+            margin-top: 15px;
+            -webkit-overflow-scrolling: touch;
         }
         
         table {
@@ -229,18 +243,21 @@
             border-radius: 8px;
             overflow: hidden;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            min-width: 600px;
         }
         
         th, td {
-            padding: 15px;
+            padding: 12px 10px;
             text-align: right;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
         }
         
         th {
             background-color: rgba(212, 175, 55, 0.2);
             color: var(--accent-color);
             font-weight: 600;
+            white-space: nowrap;
         }
         
         tr:hover {
@@ -249,16 +266,17 @@
         
         .action-buttons {
             display: flex;
-            gap: 10px;
+            gap: 6px;
         }
         
         .action-btn {
-            padding: 6px 12px;
+            padding: 5px 10px;
             border: none;
             border-radius: 4px;
             cursor: pointer;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             transition: all 0.3s ease;
+            min-height: 32px;
         }
         
         .edit-btn {
@@ -273,21 +291,23 @@
         
         /* تصميم البحث */
         .search-container {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             display: flex;
-            gap: 10px;
+            gap: 8px;
         }
         
         .search-input {
             flex: 1;
+            min-width: 0;
         }
         
         /* تصميم الرسائل */
         .alert {
-            padding: 15px;
+            padding: 12px;
             border-radius: 5px;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             display: none;
+            font-size: 0.9rem;
         }
         
         .alert-success {
@@ -305,65 +325,250 @@
         /* تصميم الفوتر */
         footer {
             background-color: var(--secondary-bg);
-            padding: 30px 0;
+            padding: 20px 0;
             text-align: center;
-            margin-top: 50px;
+            margin-top: 30px;
             border-top: 1px solid rgba(212, 175, 55, 0.3);
         }
         
         footer p {
             color: var(--text-secondary);
-            margin-bottom: 10px;
-        }
-        
-        /* تصميم الاستجابة للشاشات الصغيرة */
-        @media (max-width: 768px) {
-            nav ul {
-                flex-direction: column;
-                gap: 10px;
-            }
-            
-            .logo h1 {
-                font-size: 1.8rem;
-            }
-            
-            .form-container {
-                padding: 20px;
-            }
-            
-            th, td {
-                padding: 10px;
-            }
-            
-            .action-buttons {
-                flex-direction: column;
-            }
+            margin-bottom: 8px;
+            font-size: 0.9rem;
         }
         
         /* تصميم أزرار التحكم في لوحة المدير */
         .admin-controls {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 20px;
-            gap: 15px;
-        }
-        
-        @media (max-width: 768px) {
-            .admin-controls {
-                flex-direction: column;
-            }
+            margin-bottom: 15px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
         
         /* تصميم أزرار قسم بيانات العميل */
         .customer-actions {
             display: flex;
-            gap: 10px;
-            margin-top: 20px;
+            gap: 8px;
+            margin-top: 15px;
+            flex-wrap: wrap;
         }
         
+        /* تصميم الاستجابة للشاشات الصغيرة */
         @media (max-width: 768px) {
+            .container {
+                width: 98%;
+                padding: 10px;
+            }
+            
+            header {
+                padding: 10px 0;
+            }
+            
+            .logo {
+                flex-direction: column;
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+            
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .logo i {
+                font-size: 1.5rem;
+            }
+            
+            nav ul {
+                gap: 5px;
+            }
+            
+            nav a {
+                padding: 6px 10px;
+                font-size: 0.85rem;
+                flex: 1;
+                min-width: 100px;
+            }
+            
+            .section {
+                padding: 15px 0;
+                min-height: calc(100vh - 150px);
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+                margin-bottom: 20px;
+                padding-bottom: 10px;
+            }
+            
+            .section-title:after {
+                width: 60px;
+            }
+            
+            .form-container {
+                padding: 15px;
+            }
+            
+            .form-group {
+                margin-bottom: 12px;
+            }
+            
+            .form-control {
+                padding: 8px 10px;
+            }
+            
+            .btn {
+                padding: 8px 14px;
+                font-size: 0.9rem;
+            }
+            
+            .table-container {
+                margin-top: 10px;
+                border-radius: 6px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            th, td {
+                padding: 8px 6px;
+                font-size: 0.8rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 4px;
+            }
+            
+            .action-btn {
+                padding: 4px 8px;
+                font-size: 0.75rem;
+                min-height: 28px;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .admin-controls {
+                flex-direction: column;
+            }
+            
             .customer-actions {
                 flex-direction: column;
+            }
+            
+            footer {
+                padding: 15px 0;
+                margin-top: 20px;
+            }
+            
+            footer p {
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 1.2rem;
+            }
+            
+            .form-container {
+                padding: 12px;
+            }
+            
+            nav a {
+                font-size: 0.8rem;
+                padding: 5px 8px;
+            }
+            
+            .btn {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+        }
+        
+        /* تحسينات إضافية للهواتف */
+        @media (max-width: 360px) {
+            .logo h1 {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.1rem;
+            }
+            
+            .form-control {
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* تحسينات لوضع الأفقي في الهواتف */
+        @media (max-height: 500px) and (orientation: landscape) {
+            header {
+                position: relative;
+            }
+            
+            .section {
+                min-height: auto;
+                padding: 15px 0;
+            }
+            
+            .form-container {
+                padding: 15px;
+            }
+        }
+        
+        /* منع التكبير التلقائي في حقول الإدخال على iOS */
+        @media (max-width: 768px) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+        }
+        
+        /* تحسينات للشاشات عالية الدقة */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .btn, .action-btn {
+                -webkit-tap-highlight-color: transparent;
+            }
+        }
+        
+        /* تحسينات للتفاعل مع اللمس */
+        .btn, .action-btn, nav a {
+            -webkit-tap-highlight-color: rgba(212, 175, 55, 0.3);
+            user-select: none;
+        }
+        
+        /* تحسينات إضافية للنماذج على الهواتف */
+        @media (max-width: 768px) {
+            #new-customer-form .form-group {
+                margin-bottom: 10px;
+            }
+            
+            #new-customer-form .form-group label {
+                font-size: 0.85rem;
+            }
+            
+            #new-customer-form .form-control {
+                padding: 8px 10px;
+            }
+        }
+        
+        /* تحسين عرض الجداول على الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .table-container::-webkit-scrollbar {
+                height: 6px;
+            }
+            
+            .table-container::-webkit-scrollbar-thumb {
+                background: var(--accent-color);
+                border-radius: 3px;
+            }
+            
+            .table-container::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.1);
             }
         }
     </style>
@@ -395,7 +600,7 @@
                 <p style="text-align: center; margin-bottom: 20px; color: var(--text-secondary);">
                     نحن نقدم أفضل خدمة لعملائنا مع ضمان أمن بياناتكم. اختر الخدمة المناسبة لك من القائمة أعلاه.
                 </p>
-                <div style="display: flex; justify-content: center; gap: 15px; margin-top: 30px;">
+                <div style="display: flex; justify-content: center; gap: 15px; margin-top: 30px; flex-wrap: wrap;">
                     <button class="btn" onclick="showSection('customer-login')">تسجيل الدخول للعميل</button>
                     <button class="btn" onclick="showSection('admin-login')">تسجيل الدخول للمدير</button>
                 </div>
@@ -601,7 +806,10 @@
             });
             // تصحيح اختيار رابط التنقل باستخدام محدد صالح والتحقق من وجوده
             const activeNav = document.querySelector(`.nav-link[data-target="${sectionId}"]`);
-            if (activeNav) activeNav.classList.add('active');
+             if (activeNav) activeNav.classList.add('active');
+            
+            // إرجاع الصفحة إلى الأعلى عند تغيير القسم
+            window.scrollTo(0, 0);
         }
         
         // إضافة مستمعي الأحداث
@@ -632,6 +840,11 @@
                 document.getElementById('customer-data').style.display = 'block';
                 document.getElementById('customer-form').style.display = 'none';
                 showAlert('customer-success', 'تم العثور على بياناتك بنجاح!');
+                
+                // التمرير إلى قسم البيانات بعد تسجيل الدخول
+                setTimeout(() => {
+                    document.getElementById('customer-data').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 300);
             } else {
                 showAlert('customer-error', 'البيانات غير صحيحة أو العميل غير مسجل');
             }
@@ -648,6 +861,11 @@
                 document.getElementById('admin-form').style.display = 'none';
                 showAlert('admin-success', 'تم تسجيل الدخول بنجاح!');
                 loadCustomersTable();
+                
+                // التمرير إلى لوحة التحكم بعد تسجيل الدخول
+                setTimeout(() => {
+                    document.getElementById('admin-dashboard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 300);
             } else {
                 showAlert('admin-error', 'بيانات الدخول غير صحيحة');
             }
@@ -761,6 +979,11 @@
         // عرض نموذج إضافة عميل جديد
         function showAddCustomerForm() {
             document.getElementById('add-customer-form').style.display = 'block';
+            
+            // التمرير إلى النموذج عند عرضه
+            setTimeout(() => {
+                document.getElementById('add-customer-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
         }
         
         // إخفاء نموذج إضافة عميل جديد
